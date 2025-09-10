@@ -1,9 +1,8 @@
 pipeline {
-    agent none
+    agent any
 
     stages {
         stage('Checkout') {
-            agent any
             steps {
                 checkout scm
                 bat 'cd && dir'
@@ -11,21 +10,18 @@ pipeline {
         }
 
         stage('Install') {
-            agent any
             steps {
                 bat 'npm install'
             }
         }
 
         stage('Test') {
-            agent any
             steps {
                 bat 'npm test'
             }
         }
 
         stage('Build') {
-            agent any
             steps {
                 bat 'npm run build'
                 archiveArtifacts artifacts: '*.html', fingerprint: true
