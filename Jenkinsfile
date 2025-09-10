@@ -1,35 +1,35 @@
 pipeline {
-  agent none
+    agent none
 
-  stages {
-    stage('Checkout') {
-      agent any
-      steps {
-        checkout scm
-        sh 'pwd && ls -la'
-      }
-    }
+    stages {
+        stage('Checkout') {
+            agent any
+            steps {
+                checkout scm
+                bat 'cd && dir'
+            }
+        }
 
-    stage('Install') {
-      agent { docker { image 'node:18-alpine' } }
-      steps {
-        sh 'npm install'
-      }
-    }
+        stage('Install') {
+            agent any
+            steps {
+                bat 'npm install'
+            }
+        }
 
-    stage('Test') {
-      agent { docker { image 'node:18-alpine' } }
-      steps {
-        sh 'npm test'
-      }
-    }
+        stage('Test') {
+            agent any
+            steps {
+                bat 'npm test'
+            }
+        }
 
-    stage('Build') {
-      agent { docker { image 'node:18-alpine' } }
-      steps {
-        sh 'npm run build'
-        archiveArtifacts artifacts: '*.html', fingerprint: true
-      }
+        stage('Build') {
+            agent any
+            steps {
+                bat 'npm run build'
+                archiveArtifacts artifacts: '*.html', fingerprint: true
+            }
+        }
     }
-  }
 }
