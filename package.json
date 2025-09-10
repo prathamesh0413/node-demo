@@ -1,4 +1,12 @@
-"scripts": {
-  "test": "node -e \"console.log('tests ok ✅')\"",
-  "build": "echo ^<h1^>Build Success^</h1^> > build.html"
-}
+{
+    "name": "node-demo",
+    "version": "1.0.0",
+    "description": "Simple Node demo for Jenkins pipeline",
+    "scripts": {
+      "test": "node -e \"console.log('tests ok ✅')\"",
+      "build": "node -e \"require('fs').writeFileSync('build.html','<h1>Build Success</h1>')\""
+    },
+    "author": "Your Name",
+    "license": "ISC"
+  }
+  
